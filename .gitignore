@@ -1,0 +1,6 @@
+# Per-machine files written by SETUP.md: profile, generated rules, inbox, scores, backups
+local/
+
+.DS_Store
+.env*
+.work/
