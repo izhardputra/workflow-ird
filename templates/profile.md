@@ -26,7 +26,7 @@ With no orchestrator, the second line reads instead: `- Orchestrator: none. Ever
 | Skill pack | addy-osmani / superpowers / matt-pocock / none | adapters in `packs/` |
 | Context7 in new projects | on / off | |
 | "No code comments" project rule | on / off | on by default |
-| Monthly radar | on / off / skipped (tools missing) | |
+| Monthly radar | on / off / skipped | details under "Radar" below |
 | Benchmark source | https://benchlm.ai | the one place this URL is set; replace the line to change it |
 | Upstream repository | https://github.com/izhardputra/workflow-ird | or your fork's upstream |
 | Where the clone lives | `<absolute path>` / clone-in-place at `~/.workflow-ird` | |
@@ -81,8 +81,10 @@ Each ability: `yes` (used successfully in a probe), `no`, `unknown` (not probed)
 |---|---|---|---|---|---|---|
 
 ### Global rule files
-| Harness | Effective path | Before: type → target, SHA-256 | Decision (kept / migrated / migrated + own rules) | Delivery | Snapshot |
-|---|---|---|---|---|---|
+Paths, link targets, hashes, and moved-aside names are in `local/install-manifest.md`.
+
+| Harness | Effective path | Decision (kept / migrated) | Delivery (link / copy / none) |
+|---|---|---|---|
 
 ### Skill packs found before install
 | Pack | Harness | Scope (user / project) | Project path |
@@ -94,10 +96,10 @@ Each ability: `yes` (used successfully in a probe), `no`, `unknown` (not probed)
 - Web access on this machine: yes / no (if no: scores cannot be refreshed here)
 
 ### Radar
-- Chain title: `workflow-ird radar`
-- T3 project: <name / id>, created / reused
-- Active successor: <task id>, runs <YYYY-MM-DD HH:MM time zone>
-- Schedule: the 1st of each month at <HH:MM> <time zone>
+Keep one of the three forms.
+- **on**: chain title `workflow-ird radar`; T3 project <name>; schedule: the 1st of each month at <HH:MM> <time zone>. The waiting task's id and the project id are in `local/install-manifest.md` ("Radar").
+- **off**: the owner chose not to run it.
+- **skipped**: <reason, for example `schedule_task` missing in the setup session>.
 
 ### Other machines
 - 

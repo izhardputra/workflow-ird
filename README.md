@@ -44,7 +44,7 @@ Intinya:
 4. Ketik: **run SETUP.md**
 5. Agen mendata mesin Anda (hanya membaca, tanpa membuka thread lain). Lalu ia bertanya apakah boleh menjalankan *probe* (thread kecil per harness, memakai kuota); boleh dilewati.
 6. Agen bertanya satu per satu. Jawaban yang direkomendasikan ada di urutan pertama beserta alasannya; cukup jawab "ya" bila setuju.
-7. Agen menulis satu usulan perubahan: setiap file, setiap perintah, dan cara membatalkannya. Tidak ada yang berubah sebelum Anda setuju. Sebelum perubahan pertama, ia mencatat semuanya di `local/install-manifest.md` dan membuat cadangan.
+7. Agen menulis satu usulan perubahan: setiap file, setiap perintah, dan cara membatalkannya. Tidak ada yang berubah sebelum Anda setuju. Setiap path dicatat di `local/install-manifest.md` sebelum disentuh.
 8. Setelah dipasang, setiap harness diuji dengan thread baru. Tanpa alat delegasi, Anda sendiri membuka thread baru di tiap harness dan menempelkan satu pertanyaan cek yang diberikan agen.
 9. Mulai bekerja: dengan orkestrator, buka thread baru dengan model orkestrator Anda. Tanpa orkestrator (`none`), cukup buka thread biasa dan bekerja.
 
@@ -67,9 +67,13 @@ Banyak mesin sudah punya file aturan global, sering berupa *link* yang menunjuk 
 ~/.gemini/AGENTS.md     (tidak ada)
 ```
 
-Rekomendasinya selalu: **biarkan yang sudah ada, jangan pasang apa pun di atasnya.** Lalu Anda boleh memindahkan satu harness pada satu waktu, setelah melihat perbedaan antara aturan lama harness itu dan aturan baru. Saat memindahkan, yang dihapus hanya *link*-nya, tidak pernah file bersama yang ditunjuknya, jadi harness lain tetap memakai aturan lamanya. Memindahkan aturan lama ke `local/own-rules.md` juga bisa, tetapi tidak direkomendasikan: aturan itu akan sampai ke **semua** harness, termasuk yang tidak dimaksud.
+Rekomendasinya selalu: **biarkan yang sudah ada, jangan pasang apa pun di atasnya.** Lalu Anda boleh memindahkan satu harness pada satu waktu, setelah melihat perbedaan antara aturan lama harness itu dan aturan baru.
 
-Kembali ke keadaan semula: pilih *uninstall*. Agen membuat ulang setiap *link* dengan jenis dan targetnya yang lama, atau memulihkan file dari cadangan, lalu memeriksa hash-nya.
+Saat memindahkan, tidak ada yang disalin atau dihapus. Entri lama (file, *link*, atau *link* yang targetnya sudah hilang) hanya **diganti namanya di tempat** menjadi `<nama>.before-workflow-ird`, misalnya `~/.claude/CLAUDE.md.before-workflow-ird`, lalu entri workflow ini dibuat di path aslinya. *Link* tetap *link* dengan target yang sama, dan file bersama yang ditunjuknya tidak disentuh, jadi harness lain tetap memakai aturan lamanya. Bila nama `.before-workflow-ird` itu sudah terpakai, agen berhenti untuk harness itu.
+
+Agen tidak pernah memindahkan aturan lama ke `local/own-rules.md` atas inisiatifnya sendiri. Bila Anda memintanya, ia boleh menyalin teks dari file yang sudah dipindahkan, setelah mengingatkan bahwa aturan itu akan sampai ke **semua** harness, termasuk yang tidak dimaksud.
+
+Kembali ke keadaan semula: pilih *uninstall*. Untuk setiap path, agen melihat keadaannya sekarang: entri workflow ini yang tidak berubah dihapus dan entri `.before-workflow-ird` dikembalikan namanya; entri yang sudah Anda ubah dibiarkan, dilaporkan, dan ditanyakan terpisah.
 
 ## File yang disentuh di komputer Anda
 
@@ -78,24 +82,31 @@ Hanya ini, hanya setelah Anda menyetujui usulannya, dan hanya untuk harness yang
 | Path | Isi |
 |---|---|
 | `~/.workflow-ird` | *link* atau *junction* ke clone Anda, atau clone itu sendiri bila Anda meng-clone langsung ke sana |
-| `~/.workflow-ird/local/` | `install-manifest.md`, `profile.md`, `rules.generated.md`, `inbox.md`, `model-scores.md`, `own-rules.md` (bila dipilih), `backups/<install id>/`; tidak masuk git |
-| file aturan global harness (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.pi/agent/AGENTS.md`, `~/.gemini/AGENTS.md`, atau path pengganti yang ditemukan agen) | *link* atau salinan `rules.generated.md` |
-| `~/.claude/skills/setup-project`, `~/.agents/skills/setup-project` | *link* ke skill `setup-project`, hanya bila belum ada apa pun di sana |
-| T3 | satu *scheduled task* berjudul `workflow-ird radar` dan, bila perlu, satu proyek T3, bila radar dinyalakan |
+| `~/.workflow-ird/local/` | `install-manifest.md`, `profile.md`, `rules.generated.md`, `inbox.md`, `model-scores.md`, `own-rules.md` (hanya bila Anda memintanya); tidak masuk git |
+| file aturan global harness (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` atau `AGENTS.override.md`, `~/.pi/agent/AGENTS.md`, `~/.gemini/AGENTS.md` dan `GEMINI.md`, atau path pengganti yang ditemukan agen) | *link* atau salinan `rules.generated.md`, hanya untuk harness yang Anda pindahkan |
+| `<file aturan>.before-workflow-ird`, di folder yang sama | entri lama Anda, hanya diganti namanya; dikembalikan saat *uninstall* |
+| tujuan skill: Claude Code `~/.claude/skills/setup-project`, Codex `~/.agents/skills/setup-project`; Antigravity dan Pi di folder skill pengguna yang disebut dokumentasinya, tercantum di usulan | *link* ke skill `setup-project`, hanya bila belum ada apa pun di sana |
+| T3 | satu *scheduled task* berjudul `workflow-ird radar` dan, bila perlu, satu proyek T3, bila radar dinyalakan; id keduanya dicatat di manifest |
 
 Pengaturan T3 (`settings.json`) hanya dibaca. Skill pack dipasang per proyek oleh `setup-project`, bukan saat instalasi ini.
 
 ## Cara membatalkan
 
-Buka thread di clone dan ketik **run SETUP.md**, lalu pilih *uninstall*. Agen hanya menyentuh yang tercatat di manifest. Ia lebih dulu memeriksa semua cadangan, lalu memulihkan file aturan lama (dengan jenis dan target *link* aslinya), menghapus *link* skill dan *scheduled task* radar, menawarkan untuk menyimpan `local/`, dan terakhir menghapus *link* `~/.workflow-ird`. Clone Anda tidak pernah dihapus kecuali Anda memintanya secara terpisah.
+Buka thread di clone dan ketik **run SETUP.md**, lalu pilih *uninstall*. Agen hanya menyentuh path yang tercatat di manifest, dan untuk setiap path ia melihat keadaannya sekarang (tabel di bawah). Ia menghapus hanya *scheduled task* yang id-nya tercatat di manifest, dan terakhir *link* `~/.workflow-ird`. Clone Anda dan `local/` tidak pernah dihapus kecuali Anda memintanya secara terpisah. Cara yang sama dipakai untuk melanjutkan atau membatalkan instalasi yang terputus; aman diulang.
 
 Secara manual, dengan urutan yang aman:
-1. Buka `~/.workflow-ird/local/install-manifest.md`; ia mencatat setiap *link* dan salinan yang dibuat, dan keadaan aslinya.
-2. Salin dulu folder `~/.workflow-ird/local/` ke tempat lain (berisi cadangan dan manifest).
-3. Untuk setiap file aturan global: hapus *link* atau salinan dari workflow ini (hanya *link*-nya), lalu buat ulang *link* aslinya atau salin kembali file asli dari `local/backups/<install id>/`, dan cocokkan hash-nya dengan manifest.
-4. Hapus *link* skill `setup-project` yang dibuat workflow ini (hanya *link*-nya).
-5. Di T3, hapus *scheduled task* berjudul `workflow-ird radar`.
-6. Terakhir, hapus *link* `~/.workflow-ird` (hanya *link*-nya; di Windows jangan pakai `Remove-Item -Recurse` pada *junction*, karena isi clone bisa ikut terhapus).
+1. Buka `~/.workflow-ird/local/install-manifest.md`. Tabel "Paths" mencatat, per path, entri milik workflow ini (*link* dan targetnya, atau salinan dan SHA-256-nya) dan nama `.before-workflow-ird` bila ada.
+2. Untuk setiap file aturan dan *link* skill di tabel itu, lihat keadaannya sekarang:
+
+   | Keadaan path sekarang | Tindakan |
+   |---|---|
+   | milik workflow ini dan tidak berubah (target atau SHA-256 sama dengan manifest) | hapus (hanya *link*-nya), lalu kembalikan nama entri `.before-workflow-ird` bila ada |
+   | milik workflow ini tetapi sudah berubah | biarkan; putuskan sendiri |
+   | kosong, dan ada entri `.before-workflow-ird` | kembalikan namanya |
+   | berisi sesuatu yang bukan milik workflow ini | biarkan |
+
+3. Di T3, hapus hanya *scheduled task* yang id-nya ada di tabel "Radar" manifest, bukan semua tugas dengan judul itu.
+4. Terakhir, hapus *link* `~/.workflow-ird` (hanya *link*-nya; di Windows jangan pakai `Remove-Item -Recurse` pada *junction*, karena isi clone bisa ikut terhapus). Bila `~/.workflow-ird` adalah clone Anda sendiri, biarkan.
 
 ## Fork dan tetap menarik pembaruan upstream
 
