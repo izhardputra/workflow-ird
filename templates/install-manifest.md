@@ -5,9 +5,11 @@ Written by `SETUP.md` to `local/install-manifest.md`. A path's row is written **
 ## Runs
 One row per run, added before the run's first change. Reconfigure and update add a row; they never remove one.
 
-| Install id | Mode | Started | Status | Constitution version |
-|---|---|---|---|---|
-| `wi-<YYYYMMDD-HHMMSS>-<4 hex>` | install / reconfigure / update / uninstall | <YYYY-MM-DD HH:MM time zone> | `applying` / `applied` / `rolled-back` / `uninstalled` | <x.y.z> |
+| Install id | Mode | Started | Status | Constitution version | Report |
+|---|---|---|---|---|---|
+| `wi-<YYYYMMDD-HHMMSS>-<4 hex>` | install / reconfigure / update / uninstall | <YYYY-MM-DD HH:MM time zone> | `applying` / `applied` / `rolled-back` / `uninstalled` | <x.y.z> | empty / `sent <issue URL>` / `given as text` / `declined` |
+
+Report: the outcome of `SETUP.md` step 8 (feedback to upstream) for this run. Empty means it was not offered yet; any value means it is not offered again in this run.
 
 - Clone: `<absolute path>`
 - `~/.workflow-ird`: clone-in-place (never removed) / symbolic link / junction

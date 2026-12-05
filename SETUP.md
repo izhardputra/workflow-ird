@@ -97,7 +97,7 @@ One proposal; wait for explicit approval. List every path as a row: path, what i
 
 ## 5. Apply
 
-Start a run in the manifest (new install id `wi-<YYYYMMDD-HHMMSS>-<4 hex>`, status `applying`) before the first change. Then, path by path: write the row (intent), act, mark the row `placed`. On a failure, stop and offer resume or rollback.
+Start a run in the manifest (new install id `wi-<YYYYMMDD-HHMMSS>-<4 hex>`, status `applying`) before the first change. Then, path by path: write the row (intent), act, mark the row `placed`. On a failure, stop, offer resume or rollback, then offer step 8.
 
 ### 5.1 `~/.workflow-ird`
 Clone-in-place: record it as the owner's clone (never removed). Otherwise create the approved link to the clone.
@@ -139,14 +139,43 @@ Example of the smallest install: Windows, Pi only, no delegation tools, radar of
 
 ## 7. Report
 
-In the reply language: every path created (checked to exist), each check's result, what was skipped and why, what was not verified, the manifest path. Next step: with an orchestrator, "open a new thread on <model>"; with `none`, "just open a normal thread and work". End with **Decisions & assumptions**.
+In the reply language: every path created (checked to exist), each check's result, what was skipped and why, what was not verified, the manifest path. Next step: with an orchestrator, "open a new thread on <model>"; with `none`, "just open a normal thread and work". End with **Decisions & assumptions**. Then step 8.
+
+## 8. Feedback to upstream (optional)
+
+Reached after step 7, and after a failed run, a rollback, an uninstall, a reconfigure, or an update. Offer it at most once per run: if the run's row already has a report value, skip this step.
+
+1. **Offer**, in one sentence: "Shall I draft a short install report for the workflow-ird repository? You will see every word before anything is sent." On no: record `declined` and stop; never ask again in this run.
+2. **Ask** one question: "What was confusing or went wrong, from your side?" (free text; may be skipped). Then one yes/no: "Include the model names and the orchestrator choice?" Default: no.
+3. **Draft** from the manifest, the profile, and this thread, in English, keeping the owner's words as written. The fields, in this order (the same as `.github/ISSUE_TEMPLATE/install-report.md`):
+   - **Result**: completed / failed at <step> / rolled back / uninstalled
+   - **Mode**: install / reconfigure / update / uninstall / resume / rollback
+   - **OS and version**; **Shell**; **T3 Code version**
+   - **Harnesses**: each with listed / enabled / tested
+   - **Workflow folder**: clone-in-place / symbolic link / junction
+   - **Rule-file delivery**: per harness, link / copy / kept
+   - **Occupied rule paths**: per harness, the entry type only (file / symbolic link / junction / dangling link; never a link target) and the choice (keep / move aside)
+   - **Skill pack**; **Radar**: on / off / skipped
+   - **Constitution version and repo commit** (`git -C <clone> rev-parse --short HEAD`, or `unknown`)
+   - **Verify checks**: each pass / fail / skipped
+   - **Failed or ambiguous steps**: the step and its error text
+   - **In the owner's words**
+   - **Models and orchestrator**: only if the owner said yes; otherwise `not included`
+   - Last line: `Not included: user names, machine names, email addresses, tokens, the contents of rule files and own-rules.md, project names, thread links. Paths are relative to the home folder (~).`
+4. **Scrub** the draft, error text included. Write every path under the home folder as `~/...`; in any other path, replace a user-name segment with `<user>`. Replace with `<removed>`: the user name, the machine name, the owner's git and GitHub names, every email address, anything that looks like a token or key, project names, thread links. Read the values to look for from `$env:USERNAME`, `$env:COMPUTERNAME`, `$env:USERPROFILE` (Windows) or `id -un`, `hostname`, `$HOME`; `git config user.name`, `git config user.email`; `gh api user --jq .login` if `gh` is logged in. Then search the draft for each value as a whole word, case-insensitively, and for `@` and `://`; a match outside the upstream URL is removed before the draft is shown. A short user name (such as two letters) can match ordinary words; check each match by eye.
+5. **Show** the complete draft and wait. The owner may edit it; search an edited draft again and point out any match. Nothing is sent without the owner approving that exact text.
+6. **Send** to the profile's "Upstream repository". In a fork, send to the original repository it was forked from (`git remote get-url upstream`, or `gh repo view <origin> --json parent`), never to the fork; if unclear, ask.
+   - If `gh` is present and `gh auth status` succeeds, say plainly: "This creates a public issue in <owner/repo>, posted under your own GitHub account." On yes, write the approved text to `local/.install-report-<install id>.md` (UTF-8 without a byte-order mark), run `gh issue create --repo <owner/repo> --title "Install report: <OS>, <harnesses>, <result>" --body-file <that file>`, give the issue URL, and delete the file.
+   - Otherwise, if `gh` fails, or if the owner prefers: give the title and the text ready to paste, and `https://github.com/<owner/repo>/issues/new?template=install-report.md`.
+   - Never start a login and never ask for a token.
+7. **Record** in the run's row of the manifest (if there is one), column Report: `sent <issue URL>`, `given as text`, or `declined`.
 
 ## Resume, rollback, uninstall
 
 All three apply the state table to every manifest path, rule files and skill links first, `~/.workflow-ird` last.
 - **Resume**: the Resume column, then finish the remaining steps of the run.
-- **Rollback**: the Rollback column; mark the run `rolled-back`.
-- **Uninstall**: propose first. Then the Rollback column, plus: delete only the scheduled task ids recorded in the manifest's radar table (never by title); delete the T3 project only if the manifest says it was created, and only after asking. The `~/.workflow-ird` link is removed (link only); the clone and `local/` stay unless the owner makes deleting them a separate, explicit choice. Verify with a fresh thread per harness that the rules are no longer loaded, and that each restored entry has the type and target Explore saw. Mark the run `uninstalled`.
+- **Rollback**: the Rollback column; mark the run `rolled-back`; then step 8.
+- **Uninstall**: propose first. Then the Rollback column, plus: delete only the scheduled task ids recorded in the manifest's radar table (never by title); delete the T3 project only if the manifest says it was created, and only after asking. The `~/.workflow-ird` link is removed (link only); the clone and `local/` stay unless the owner makes deleting them a separate, explicit choice. Verify with a fresh thread per harness that the rules are no longer loaded, and that each restored entry has the type and target Explore saw. Mark the run `uninstalled`; then step 8, before deleting `local/` or the clone if the owner chose that.
 
 ## Reconfigure
 
@@ -154,17 +183,17 @@ All three apply the state table to every manifest path, rule files and skill lin
 2. Ask only the questions whose answer may change.
 3. Propose: the profile lines that change (as a diff), paths added or released, radar changes.
 4. Start a new run (`applying`). Edit only the changed profile lines; never recreate the profile and never rewrite `local/inbox.md`, `local/model-scores.md`, or `local/own-rules.md`. New paths follow 5.4 to 5.7; released paths follow the state table's Rollback column. Regenerate (5.3); re-copy copies by rule 3.
-5. Verify the harnesses whose rule file or always-on lines changed. Mark the run `applied`; add a line to the profile's change log.
+5. Verify the harnesses whose rule file or always-on lines changed. Mark the run `applied`; add a line to the profile's change log; then step 8.
 
 ## Update after `git pull`
 
 1. In the clone: pull (in a fork, merge upstream first; see `README.md`).
 2. Read `CHANGELOG.md` from the profile's "Constitution version installed" to now; report the changes. Ask only a question the changelog adds.
 3. Start a run with mode `update`, status `applying`, before the first change.
-4. Regenerate (5.3). If it fails, the last good file stays; stop and report.
+4. Regenerate (5.3). If it fails, the last good file stays; stop, report, and offer step 8.
 5. Each copy-delivered rule file: rewrite it by rule 3 against the SHA-256 in the manifest, then record the new SHA-256. A copy that changed since install is left and reported. Each link: check its target.
 6. Verify every harness with a rule file (section 6, first check).
-7. Update "Constitution version installed" and the profile's change log; mark the run `applied`.
+7. Update "Constitution version installed" and the profile's change log; mark the run `applied`; then step 8.
 
 ## Command reference
 

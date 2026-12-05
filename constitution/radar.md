@@ -1,6 +1,6 @@
 # Monthly radar
 
-Constitution version: 1.0.0
+Constitution version: 1.0.1
 
 Optional. The profile says whether it is on, when it runs, and on which machine. It works on one machine; steps about a second machine apply only when the profile lists one.
 
@@ -17,7 +17,7 @@ Never delete a scheduled task this run did not create; uninstall deletes only th
 
 You are running the monthly radar for this machine's workflow (`~/.workflow-ird`). First do "How it is scheduled" in `constitution/radar.md`. Then this prompt, in two parts: **checking** writes nothing; **proposals** change local files only, and only after the owner approves each one.
 
-You may propose changes to `local/profile.md`, `local/model-scores.md`, and `local/inbox.md`; nothing else. An idea that would change any other file (constitution, skills, packs, reference) becomes a written suggestion for an issue or pull request upstream, with the evidence.
+You may propose changes to `local/profile.md`, `local/model-scores.md`, and `local/inbox.md`; nothing else. An idea that would change any other file (constitution, skills, packs, reference) becomes a written suggestion for an issue or pull request upstream, with the evidence, for the owner to send if they choose. The radar itself sends nothing: no issue, no pull request, no comment, no message.
 
 If you are the orchestrator named in the profile, delegate web reading and thread reading to the researcher role; otherwise do it yourself.
 

@@ -1,6 +1,6 @@
 # Workflow rules
 
-Constitution version: 1.0.0
+Constitution version: 1.0.1
 
 Loaded in every thread, below this machine's header. Workflow files live in `~/.workflow-ird/` and stay in English; read each when its moment comes:
 - `constitution/routing.md`: the orchestrator reads it, with `local/profile.md`, at the start of its thread. With no orchestrator, any thread reads it on entering a development stage.

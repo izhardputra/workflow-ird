@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # setup-project
 
-Part of the constitution (version 1.0.0): changed only upstream. The choices it reads come from `~/.workflow-ird/local/profile.md`.
+Part of the constitution (version 1.0.1): changed only upstream. The choices it reads come from `~/.workflow-ird/local/profile.md`.
 
 The one global skill of this workflow. Everything else a project needs is installed inside the project by this skill.
 

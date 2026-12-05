@@ -1,6 +1,6 @@
 # workflow-ird
 
-**English summary.** workflow-ird is a shareable workflow for people who do their AI work in T3 Code with one or more agent harnesses (Claude Code, Codex, Antigravity, Pi). It has three layers: a fixed **constitution** (roles, routing, review, files, threads, the project setup skill), **choices** you make at install time (orchestrator model, which model does which role, skill pack, reply language, radar, Context7, the "no code comments" rule), and a per-machine **profile** the installer writes. Clone it, open a T3 thread in the clone, and say "run SETUP.md". Everything except this README is in English. MIT licensed.
+**English summary.** workflow-ird is a shareable workflow for people who do their AI work in T3 Code with one or more agent harnesses (Claude Code, Codex, Antigravity, Pi). It has three layers: a fixed **constitution** (roles, routing, review, files, threads, the project setup skill), **choices** you make at install time (orchestrator model, which model does which role, skill pack, reply language, radar, Context7, the "no code comments" rule), and a per-machine **profile** the installer writes. Clone it, open a T3 thread in the clone, and say "run SETUP.md"; at the end it offers to draft an optional, scrubbed install report, sent upstream as a public issue under your own account only after you approve its text. Everything except this README is in English. MIT licensed.
 
 **Status:** the installer has been read and dry-run reviewed, but not yet run end to end on a real machine. Try it first on a machine or harness you can afford to reset. Every change is shown to you as a proposal before it is made.
 
@@ -108,6 +108,16 @@ Secara manual, dengan urutan yang aman:
 3. Di T3, hapus hanya *scheduled task* yang id-nya ada di tabel "Radar" manifest, bukan semua tugas dengan judul itu.
 4. Terakhir, hapus *link* `~/.workflow-ird` (hanya *link*-nya; di Windows jangan pakai `Remove-Item -Recurse` pada *junction*, karena isi clone bisa ikut terhapus). Bila `~/.workflow-ird` adalah clone Anda sendiri, biarkan.
 
+## Mengirim laporan instalasi (opsional)
+
+Riwayat instalasi hanya ada di mesin Anda. Penulis butuh laporan dari instalasi sungguhan, jadi di akhir (juga setelah instalasi gagal, dibatalkan, atau di-*uninstall*) agen menawarkan sekali untuk menyusun laporan singkat. Jawab "tidak" dan tawaran itu tidak diulang.
+
+- **Isinya**: hasil dan mode yang dijalankan, OS, *shell*, versi T3 Code, harness yang ada (terdaftar / aktif / teruji), cara folder di-*link* dan file aturan dikirim, apakah path aturan sudah terisi dan pilihan Anda (hanya jenis entrinya), skill pack, radar, versi konstitusi dan commit repo, hasil setiap cek, langkah yang gagal atau membingungkan beserta pesan galatnya, dan kata-kata Anda sendiri. Nama model dan pilihan orkestrator hanya bila Anda setuju.
+- **Tidak pernah ada di dalamnya**: nama pengguna, nama mesin, alamat email, token, isi file aturan atau `own-rules.md`, nama proyek, dan tautan thread. Setiap path ditulis relatif terhadap folder home sebagai `~`, termasuk di pesan galat.
+- Anda melihat seluruh teksnya dan boleh mengubahnya; tidak ada yang dikirim sebelum Anda menyetujui teks itu.
+- Laporan menjadi *issue* **publik** di repo upstream, dikirim dengan akun GitHub Anda sendiri lewat `gh` bila sudah login. Bila tidak, agen memberi teks siap tempel dan tautan *issue* baru. Agen tidak pernah meminta token atau login baru.
+- Bisa juga manual: buka *issue* baru di repo upstream dan pilih template **Install report**.
+
 ## Fork dan tetap menarik pembaruan upstream
 
 1. Fork di GitHub, lalu clone fork Anda.
@@ -122,7 +132,7 @@ Secara manual, dengan urutan yang aman:
    ```
    Lalu di thread T3 ketik **run SETUP.md** dan pilih *update*: file aturan dibuat ulang, pilihan Anda tidak berubah.
 4. Supaya merge tidak pernah bentrok, simpan hal pribadi di `local/` (profil, `own-rules.md`), bukan di `constitution/`. Bila Anda memang mengubah konstitusi di fork, beri versinya akhiran sendiri (misalnya `1.0.0+nama`) dan catat di `CHANGELOG.md` fork Anda.
-5. Ide untuk konstitusi bersama: buka *issue* atau *pull request* ke upstream. Radar menuliskan ide semacam itu sebagai usulan *issue*, bukan mengubahnya sendiri.
+5. Ide untuk konstitusi bersama: buka *issue* atau *pull request* ke upstream. Radar menuliskan ide semacam itu sebagai usulan *issue* untuk Anda kirim sendiri; ia tidak mengubah konstitusi dan tidak mengirim apa pun.
 
 ## Yang tetap dan yang pilihan
 
@@ -161,6 +171,7 @@ Semua ini pilihan desain, bukan kebenaran umum. Silakan tidak setuju:
 
 ```
 README.md  LICENSE  CHANGELOG.md  SETUP.md  .gitignore
+.github/ISSUE_TEMPLATE/   install-report.md (template laporan instalasi)
 constitution/   rules.md  routing.md  radar.md
 skills/setup-project/   SKILL.md  templates/{CLAUDE.md, AGENTS.md, TASKS.md, DEFINITION-OF-DONE.md}
 packs/   README.md (kontrak adapter)  addy-osmani.md  superpowers.md  matt-pocock.md

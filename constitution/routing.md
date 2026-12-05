@@ -1,6 +1,6 @@
 # Routing
 
-Constitution version: 1.0.0
+Constitution version: 1.0.1
 
 How the orchestrator works. The user never sets a worker's model or reasoning level; the orchestrator does. The profile (`~/.workflow-ird/local/profile.md`) says which model fills which role; this file names roles only.
 

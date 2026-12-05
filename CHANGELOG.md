@@ -7,6 +7,12 @@ The constitution's version is the line `Constitution version:` in `constitution/
 
 Each entry says whether `SETUP.md` "Update" must ask a new question, and whether the generated rules file's format changed.
 
+## 1.0.1 (2026-12-06)
+
+- Installer: new optional step 8 in `SETUP.md`, "Feedback to upstream". After a run (also after a failure, rollback, or uninstall) the agent offers once to draft a scrubbed install report, shows the full text, and sends it only after the owner approves that text: as a public issue under the owner's own GitHub account with `gh`, or as text to paste. The outcome is recorded in the new Report column of the manifest's run row. Same fields in `.github/ISSUE_TEMPLATE/install-report.md` for reports by hand.
+- Constitution (wording only): `constitution/radar.md` now says the radar sends nothing; upstream suggestions are for the owner to send.
+- New question on update: none (the report offer is not a setup question). Generated file format: unchanged; only the version in the footer changes.
+
 ## 1.0.0 (2026-12-06)
 
 First public version.
